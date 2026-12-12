@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#01A1DD">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -82,8 +83,6 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Archivo:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#01A1DD;--blue-dark:#0182b3;--blue-light:#e6f6fd;--bg:#fbfcfd;--card:#fff;--text:#12242d;--muted:#7a8b93;--line:#e6edef;--ok:#0a9d6e;--warn:#b57e00;--ng:#e5484d}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1a20;--card:#16262e;--text:#eef7fa;--muted:#9db4bd;--line:#243a44;--blue-light:#123442}}
@@ -240,6 +239,7 @@ footer{padding:34px 4px 0;text-align:center}
 <h2 class="blocktitle">航空会社</h2>
 <p class="blocknote">あとから変更できます</p>
 <div class="airlines" id="airlineBtns"></div>
+<p class="small" id="airlineInfo" style="margin-top:10px"></p>
 <div id="customWrap" class="hidden"><label style="font-size:13px;font-weight:700">カスタム上限：<span id="customVal">7.0</span>kg（5〜15kg）</label><input type="range" id="customRange" min="5" max="15" step="0.5" value="7"></div>
 </div>
 <div class="navrow"><button class="ghost" id="backTo1">戻る</button><button class="primary" id="toStep3">次へ</button></div>
@@ -275,11 +275,11 @@ footer{padding:34px 4px 0;text-align:center}
 <div class="sharePanel hidden" id="gaugeSharePanel">
 <img id="shareImg2" alt="ナナキロの結果シェア用カード画像（合計重量・上限・主な持ち物リスト）">
 <label style="font-size:12.5px;font-weight:700;display:block;margin-top:14px">行き先（自由入力・任意）</label>
-<input id="shareDestInput2" class="shareDestInput" placeholder="例：バンコク（空欄なら行き先の既定名）">
+<input id="shareDestInput2" class="shareDestInput" maxlength="40" placeholder="例：バンコク（空欄なら行き先の既定名）">
 <div class="pinLabel">シェアに載せる持ち物（タップでピン留め）</div>
 <div class="pinRow" id="pinRow2"></div>
 <label style="font-size:12.5px;font-weight:700;display:block;margin-top:10px">シェア文（編集できます）</label>
-<textarea id="shareTextEdit2" rows="5"></textarea>
+<textarea id="shareTextEdit2" rows="5" maxlength="500"></textarea>
 <div class="shareRow">
 <button class="b1" id="doShare2">共有する</button>
 <button class="b2" id="dlImg2">画像を保存</button>
@@ -301,7 +301,7 @@ footer{padding:34px 4px 0;text-align:center}
 <div class="miniRow"><button id="resetBtn">草案に戻す</button><button id="clearBtn">全部0にする</button></div>
 
 <h3 style="font-size:14px;margin:22px 0 4px">カスタム持ち物を追加</h3>
-<div class="addForm"><input id="customName" placeholder="名前（例：フィルムカメラ）"><input id="customWeight" type="number" placeholder="重さ g" inputmode="numeric"><button class="primary" style="flex:none" id="addCustom">追加する</button></div>
+<div class="addForm"><input id="customName" maxlength="40" placeholder="名前（例：フィルムカメラ）"><input id="customWeight" type="number" min="1" max="20000" placeholder="重さ g" inputmode="numeric"><button class="primary" style="flex:none" id="addCustom">追加する</button></div>
 
 <div class="itemsBox">
 <h2 class="blocktitle">持ち物リスト</h2>
@@ -324,11 +324,11 @@ footer{padding:34px 4px 0;text-align:center}
 <div class="sharePanel hidden" id="sharePanel">
 <img id="shareImg" alt="ナナキロの結果シェア用カード画像（合計重量・上限・主な持ち物リスト）">
 <label style="font-size:12.5px;font-weight:700;display:block;margin-top:14px">行き先（自由入力・任意）</label>
-<input id="shareDestInput" class="shareDestInput" placeholder="例：バンコク（空欄なら行き先の既定名）">
+<input id="shareDestInput" class="shareDestInput" maxlength="40" placeholder="例：バンコク（空欄なら行き先の既定名）">
 <div class="pinLabel">シェアに載せる持ち物（タップでピン留め）</div>
 <div class="pinRow" id="pinRow"></div>
 <label style="font-size:12.5px;font-weight:700;display:block;margin-top:10px">シェア文（編集できます）</label>
-<textarea id="shareTextEdit" rows="5"></textarea>
+<textarea id="shareTextEdit" rows="5" maxlength="500"></textarea>
 <div class="shareRow">
 <button class="b1" id="doShare">共有する</button>
 <button class="b2" id="dlImg">画像を保存</button>
@@ -342,7 +342,7 @@ footer{padding:34px 4px 0;text-align:center}
 <summary>共有・バックアップ用（再現コード）</summary>
 <p class="small">今の構成はこのブラウザに自動保存され、次回開いたときに復元されます。再現コードは、別の端末で開きたいときやバックアップ用です。</p>
 <div class="miniRow" style="grid-template-columns:1fr"><button id="copyUrl">再現コードをコピー</button></div>
-<div class="addForm"><input id="importCode" placeholder="再現コードを貼り付け（?p= の後ろの文字列）"><button class="ghost" id="importBtn" style="grid-column:1/-1;padding:11px 16px">読み込む</button></div>
+<div class="addForm"><input id="importCode" maxlength="16384" placeholder="再現コードを貼り付け（?p= の後ろの文字列）"><button class="ghost" id="importBtn" style="grid-column:1/-1;padding:11px 16px">読み込む</button></div>
 <p class="small">再現コードをこのページのアドレスの末尾に <b>?p=コード</b> と付けると、今の持ち物・航空会社・条件がそのまま再現されます。</p>
 </details>
 </section>
@@ -365,18 +365,18 @@ footer{padding:34px 4px 0;text-align:center}
 </section>
 
 <footer>
-<p class="small">ナナキロ — LCC乗れるかな？ 7kgシミュレーター<br>made by Molly<br><a href="https://yuichiro-morimoto.github.io/">もりー公式サイト</a>｜<a href="https://yuichiro-morimoto.github.io/asanone/">アサノネ（世界の朝の実録音アラーム）</a>｜<a href="https://yuichiro-morimoto.github.io/rantau/">RANTAUデータベース（旅の実用情報）</a></p>
+<p class="small">ナナキロ — LCC乗れるかな？ 7kgシミュレーター<br>made by Molly<br><a href="https://yuichiro-morimoto.github.io/">もりー公式サイト</a>｜<a href="https://yuichiro-morimoto.github.io/asanone/">アサノネ（世界の朝の実録音アラーム）</a>｜<a href="https://yuichiro-morimoto.github.io/rantau/">RANTAUデータベース（旅の実用情報）</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
 </footer>
 </div>
 
 <script>
 var AIRLINES=[
-{id:'airasia',name:'エアアジア',limit:7000},
-{id:'peach',name:'ピーチ',limit:7000},
-{id:'jetstar',name:'ジェットスター',limit:7000},
-{id:'spring',name:'スプリング・ジャパン',limit:7000},
-{id:'zipair',name:'ZIPAIR',limit:7000},
-{id:'anajal',name:'ANA / JAL',limit:10000},
+{id:'airasia',name:'エアアジア',limit:7000,checked:'2026年12月12日',links:[['公式規定（エアアジア）','https://japan.airasia.com/userguide/']]},
+{id:'peach',name:'ピーチ',limit:7000,checked:'2026年12月12日',links:[['公式規定（Peach）','https://www.flypeach.com/lm/ai/airports/baggage/carry_on_bag']]},
+{id:'jetstar',name:'ジェットスター',limit:7000,checked:'2026年12月12日',links:[['公式規定（ジェットスター）','https://www.jetstar.com/jp/ja/flights/baggage/carry-on-baggage']]},
+{id:'spring',name:'スプリング・ジャパン',limit:7000,checked:'2026年12月12日',links:[['公式規定（SPRING JAPAN・英語）','https://en.ch.com/pages/flights/baggage-IJ?type=int']]},
+{id:'zipair',name:'ZIPAIR',limit:7000,checked:'2026年12月12日',links:[['公式規定（ZIPAIR）','https://www.zipair.net/ja/farerules']]},
+{id:'anajal',name:'ANA / JAL',limit:10000,checked:'2026年12月12日',links:[['公式規定（ANA）','https://www.ana.co.jp/ja/jp/guide/boarding-procedures/baggage/international/carry-rule/'],['公式規定（JAL）','https://www.jal.co.jp/content/www/wwwjalcojp/jp/ja/dom/baggage/inflight/']]},
 {id:'custom',name:'カスタム',limit:7000}
 ];
 var DEST_LABEL={sea:'タイ・東南アジア',eastasia:'韓国・東アジア',europe:'ヨーロッパ',domestic:'国内旅行',northam:'北米・ハワイ',cold:'寒冷地'};
@@ -554,10 +554,13 @@ function total(){return state.items.reduce(function(s,i){return s+i.weight*i.qty
 function selectedItems(){return state.items.filter(function(i){return i.qty>0})}
 function verdictOf(t,lim){if(t===0)return{label:'持ち物を足してみよう',cls:'ok'};if(t>lim)return{label:'超過してる',cls:'ng'};if(lim-t<500)return{label:'ギリギリ乗れる',cls:'warn'};return{label:'乗れる！',cls:'ok'}}
 function renderAirlines(){
-var box=document.getElementById('airlineBtns');box.innerHTML='';
+var box=document.getElementById('airlineBtns');box.replaceChildren();
 AIRLINES.forEach(function(a){var b=document.createElement('button');b.className='air'+(state.airline===a.id?' sel':'');b.textContent=a.name+(a.id==='custom'?'':' '+(a.limit/1000)+'kg');b.onclick=function(){state.airline=a.id;state.airlineTouched=true;syncLimit();render()};box.appendChild(b)});
 document.getElementById('customWrap').className=(state.airline==='custom')?'':'hidden';
 document.getElementById('customVal').textContent=document.getElementById('customRange').value;
+var info=document.getElementById('airlineInfo');if(info){info.replaceChildren();var cur=AIRLINES.find(function(x){return x.id===state.airline});
+if(cur&&cur.links){var s=document.createElement('span');s.textContent=cur.name+'の機内持ち込み上限 '+(cur.limit/1000)+'kg（最終確認日：'+cur.checked+'）。運賃種別・路線・出発日で異なる場合があります。';info.appendChild(s);cur.links.forEach(function(l){info.appendChild(document.createTextNode(' '));var a=document.createElement('a');a.textContent=l[0];a.href=l[1];a.target='_blank';a.rel='noopener';info.appendChild(a)})}
+else{info.textContent='カスタム上限はご自身で設定する値です。搭乗前に航空会社の公式規定をご確認ください。'}}
 }
 var DEST_TIPS={
 sea:{text:'日用品は現地調達しやすいので、シャンプー等は小分け最小限でOK。スコール対策に折りたたみ傘を。',chips:['コンセント：タイ＝A/B/C型','コンセント：ベトナム＝A/C型']},
@@ -569,7 +572,7 @@ domestic:{text:'忘れ物も現地で買えるので、身軽さ優先で大丈�
 };
 function renderDestTip(){
 var tip=DEST_TIPS[state.dest]||DEST_TIPS.domestic;
-var box=document.getElementById('destTip');box.innerHTML='';
+var box=document.getElementById('destTip');box.replaceChildren();
 var d=document.createElement('div');d.className='tip';
 var s=document.createElement('span');s.textContent=tip.text;d.appendChild(s);
 if(tip.chips&&tip.chips.length){var row=document.createElement('div');row.className='chipRow';tip.chips.forEach(function(c){var ch=document.createElement('span');ch.className='chip';ch.textContent=c;row.appendChild(ch)});d.appendChild(row)}
@@ -587,20 +590,21 @@ vel.textContent=v.label;vel.className='verdict '+v.cls;
 document.getElementById('remainText').textContent=(t>lim)?('⚠️ '+((t-lim)/1000).toFixed(2)+'kg オーバー'):('上限まで あと '+((lim-t)/1000).toFixed(2)+'kg');
 // selected summary: heavy-first. Only fold when 15+ items (top 5 + expand).
 // Buy buttons appear only in the fully expanded state (or in the over-limit suggest box).
-var sl=document.getElementById('selectedList');sl.innerHTML='';
+var sl=document.getElementById('selectedList');sl.replaceChildren();
 var sel=selectedItems().slice().sort(function(a,b){return b.weight*b.qty-a.weight*a.qty});
-if(!sel.length){sl.innerHTML='<p class="small">まだ選ばれていません。下のリストから数量を足してください。</p>'}
+if(!sel.length){var ep=document.createElement('p');ep.className='small';ep.textContent='まだ選ばれていません。下のリストから数量を足してください。';sl.appendChild(ep)}
+if(selExpanded&&sel.length){var ad=document.createElement('p');ad.className='small';ad.textContent='広告（アフィリエイト）を含みます。以下の「購入」リンクはAmazonアソシエイトのリンクです。';sl.appendChild(ad)}
 var needFold=sel.length>=15;
 var showSel=(needFold&&!selExpanded)?sel.slice(0,5):sel;
 showSel.forEach(function(i){var r=document.createElement('div');r.className='selrow';var n=document.createElement('span');n.textContent=i.name+' ×'+i.qty;var w=document.createElement('span');w.className='selw';w.textContent=(i.weight*i.qty)+'g';r.appendChild(n);r.appendChild(w);if(selExpanded){var buy=document.createElement('a');buy.className='buyBtn';buy.textContent='購入';buy.href='https://www.amazon.co.jp/s?k='+encodeURIComponent(i.name)+'&tag=newplain01-22';buy.target='_blank';buy.rel='sponsored noopener';buy.title='Amazonで「'+i.name+'」を検索';r.appendChild(buy)}sl.appendChild(r)});
 if(needFold){var tb=document.createElement('button');tb.className='selToggle';tb.textContent=selExpanded?'閉じる':'ほか'+(sel.length-5)+'品を表示（全'+sel.length+'品）';tb.onclick=function(){selExpanded=!selExpanded;render()};sl.appendChild(tb)}
 else if(sel.length>0){var tb2=document.createElement('button');tb2.className='selToggle';tb2.textContent=selExpanded?'購入リンクを隠す':'購入リンクを表示';tb2.onclick=function(){selExpanded=!selExpanded;render()};sl.appendChild(tb2)}
 // over-limit suggestions (only shown when over)
-var sb=document.getElementById('suggestBox');sb.innerHTML='';
-if(t>lim){var over=t-lim;var sorted=sel.slice().sort(function(a,b){return b.weight*b.qty-a.weight*a.qty});var box=document.createElement('div');box.className='suggest';var h=document.createElement('b');h.textContent='減量の提案（重い順）';box.appendChild(h);box.appendChild(document.createElement('br'));var line=document.createElement('span');line.textContent='あと '+over+'g 削れば上限内です。';box.appendChild(line);box.appendChild(document.createElement('br'));var acc=0;for(var k=0;k<sorted.length&&acc<over;k++){var it2=sorted[k];acc+=it2.weight*it2.qty;var row=document.createElement('span');row.textContent='・'+it2.name+' を抜けば -'+(it2.weight*it2.qty)+'g';box.appendChild(row);var buy2=document.createElement('a');buy2.className='buyBtn';buy2.style.marginLeft='8px';buy2.textContent='購入';buy2.href='https://www.amazon.co.jp/s?k='+encodeURIComponent(it2.name)+'&tag=newplain01-22';buy2.target='_blank';buy2.rel='sponsored noopener';buy2.title='Amazonで「'+it2.name+'」を検索（軽い代替を探す）';box.appendChild(buy2);box.appendChild(document.createElement('br'))}sb.appendChild(box)}
+var sb=document.getElementById('suggestBox');sb.replaceChildren();
+if(t>lim){var over=t-lim;var sorted=sel.slice().sort(function(a,b){return b.weight*b.qty-a.weight*a.qty});var box=document.createElement('div');box.className='suggest';var h=document.createElement('b');h.textContent='減量の提案（重い順）';box.appendChild(h);box.appendChild(document.createElement('br'));var line=document.createElement('span');line.textContent='あと '+over+'g 削れば上限内です。';box.appendChild(line);box.appendChild(document.createElement('br'));var ad2=document.createElement('span');ad2.className='small';ad2.textContent='広告（アフィリエイト）を含みます。以下の「購入」リンクはAmazonアソシエイトのリンクです。';box.appendChild(ad2);box.appendChild(document.createElement('br'));var acc=0;for(var k=0;k<sorted.length&&acc<over;k++){var it2=sorted[k];acc+=it2.weight*it2.qty;var row=document.createElement('span');row.textContent='・'+it2.name+' を抜けば -'+(it2.weight*it2.qty)+'g';box.appendChild(row);var buy2=document.createElement('a');buy2.className='buyBtn';buy2.style.marginLeft='8px';buy2.textContent='購入';buy2.href='https://www.amazon.co.jp/s?k='+encodeURIComponent(it2.name)+'&tag=newplain01-22';buy2.target='_blank';buy2.rel='sponsored noopener';buy2.title='Amazonで「'+it2.name+'」を検索（軽い代替を探す）';box.appendChild(buy2);box.appendChild(document.createElement('br'))}sb.appendChild(box)}
 renderDestTip();
 // accordion items
-var listEl=document.getElementById('itemList');listEl.innerHTML='';
+var listEl=document.getElementById('itemList');listEl.replaceChildren();
 Object.keys(CATALOG).concat(['custom']).forEach(function(cat){
 var items=state.items.filter(function(i){return i.cat===cat});if(!items.length)return;
 var sub=items.reduce(function(s,i){return s+i.weight*i.qty},0);
@@ -620,11 +624,11 @@ var nb=document.createElement('b');nb.textContent=it.name;
 var ns=document.createElement('span');ns.textContent='1個 約'+it.weight+'g × '+it.qty+' = '+(it.weight*it.qty)+'g';
 main.appendChild(nb);main.appendChild(ns);row.appendChild(main);
 if(it.brandKey){var bb=document.createElement('button');bb.className='brandBtn';bb.textContent='ブランド品から選ぶ';bb.onclick=function(){toggleBrand(wrap,it)};row.appendChild(bb)}
-var w=document.createElement('input');w.className='winput';w.type='number';w.value=it.weight;w.title='重さ g';w.onchange=function(){it.weight=Math.max(0,parseInt(w.value)||0);render()};row.appendChild(w);
+var w=document.createElement('input');w.className='winput';w.type='number';w.value=it.weight;w.title='重さ g';w.min='0';w.max='20000';w.onchange=function(){it.weight=Math.min(20000,Math.max(0,parseInt(w.value)||0));render()};row.appendChild(w);
 var q=document.createElement('div');q.className='qty';
 var minus=document.createElement('button');minus.textContent='−';minus.onclick=function(){it.qty=Math.max(0,it.qty-1);render()};
 var num=document.createElement('b');num.textContent=it.qty;
-var plus=document.createElement('button');plus.textContent='+';plus.onclick=function(){it.qty++;render()};
+var plus=document.createElement('button');plus.textContent='+';plus.onclick=function(){it.qty=Math.min(99,it.qty+1);render()};
 q.appendChild(minus);q.appendChild(num);q.appendChild(plus);row.appendChild(q);
 wrap.appendChild(row);body.appendChild(wrap);
 });
@@ -637,7 +641,7 @@ function toggleBrand(wrap,it){
 var old=wrap.querySelector('.brandPanel');if(old){old.remove();return}
 var panel=document.createElement('div');panel.className='brandPanel';
 var brands=BRANDS[it.brandKey]||[];
-panel.innerHTML='<h4>ブランド品から選ぶ（重量は目安・あとで書き換え可）</h4>';
+var ph=document.createElement('h4');ph.textContent='ブランド品から選ぶ（重量は目安・あとで書き換え可）';panel.appendChild(ph);
 brands.forEach(function(br){var d=document.createElement('div');d.className='brandItem';var left=document.createElement('div');var bb=document.createElement('b');bb.textContent=br.name;var ss=document.createElement('span');ss.textContent=br.note;left.appendChild(bb);left.appendChild(ss);d.appendChild(left);var btn=document.createElement('button');btn.textContent='これにする（'+br.weight+'g）';btn.onclick=function(){it.name=br.name;it.weight=br.weight;if(it.qty===0)it.qty=1;render()};d.appendChild(btn);panel.appendChild(d)});
 wrap.appendChild(panel);
 }
@@ -659,7 +663,7 @@ function currentShareText(){if(customShareText&&customShareText.trim())return cu
 function syncShareTextareas(){var v=currentShareText();['shareTextEdit','shareTextEdit2'].forEach(function(id){var ta=document.getElementById(id);if(ta&&document.activeElement!==ta)ta.value=v})}
 function syncDestInputs(){['shareDestInput','shareDestInput2'].forEach(function(id){var inp=document.getElementById(id);if(inp&&document.activeElement!==inp)inp.value=customDest})}
 function renderPinChips(){
-['pinRow','pinRow2'].forEach(function(id){var box=document.getElementById(id);if(!box)return;box.innerHTML='';
+['pinRow','pinRow2'].forEach(function(id){var box=document.getElementById(id);if(!box)return;box.replaceChildren();
 var sel=selectedItems().slice().sort(function(a,b){return b.weight*b.qty-a.weight*a.qty});
 if(!sel.length){var s=document.createElement('span');s.className='small';s.textContent='持ち物が選ばれていません';box.appendChild(s);return}
 sel.forEach(function(i){var b=document.createElement('button');b.className='pinChip'+(pinnedItems.indexOf(i.name)>=0?' on':'');b.textContent=(pinnedItems.indexOf(i.name)>=0?'ピン留め中：':'')+i.name;b.onclick=function(){var ix=pinnedItems.indexOf(i.name);if(ix>=0)pinnedItems.splice(ix,1);else pinnedItems.push(i.name);if(!customShareText)syncShareTextareas();refreshShareImg();renderPinChips();saveState()};box.appendChild(b)});
@@ -696,9 +700,31 @@ function refreshShareImg(){var c=drawShareCard();var url=c.toDataURL('image/png'
 function showShareMsg(m){['shareMsg','shareMsg2'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=m});setTimeout(function(){['shareMsg','shareMsg2'].forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=''})},3000)}
 function copyStr(s,msg,el){function done(){if(el==='share')showShareMsg(msg);else showMsg(msg)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done).catch(function(){fallback()})}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}}
 function showMsg(m){document.getElementById('copyMsg').textContent=m;setTimeout(function(){document.getElementById('copyMsg').textContent=''},2500)}
-function encodeState(){var data={a:state.airline,l:state.limit,t:state.tend,d:state.dest,s:state.days,st:customShareText,pin:pinnedItems,cd:customDest,items:selectedItems().map(function(i){return[i.name,i.weight,i.cat,i.qty]})};try{return btoa(unescape(encodeURIComponent(JSON.stringify(data))))}catch(e){return''}}
+function encodeState(){var data={a:state.airline,l:state.limit,t:state.tend,d:state.dest,s:state.days,st:customShareText?customShareText.slice(0,MAX_SHARE_LEN):null,pin:pinnedItems.slice(0,50),cd:(customDest||'').slice(0,MAX_NAME_LEN),items:selectedItems().slice(0,100).map(function(i){return[String(i.name).slice(0,MAX_NAME_LEN),Math.min(20000,Math.max(0,Math.round(i.weight)||0)),i.cat,Math.min(99,Math.max(0,Math.round(i.qty)||0))]})};try{return btoa(unescape(encodeURIComponent(JSON.stringify(data))))}catch(e){return''}}
 function saveState(){try{var code=encodeState();if(code)localStorage.setItem('lcc7kg-state-v1',code)}catch(e){}}
+var MAX_CODE_LEN=16384,MAX_NAME_LEN=40,MAX_SHARE_LEN=500;
+function validateData(data){
+if(!data||typeof data!=='object'||Array.isArray(data))return false;
+if(['airasia','peach','jetstar','spring','zipair','anajal','custom'].indexOf(data.a)<0)return false;
+if(['make','standard','minimal','business','insta'].indexOf(data.t)<0)return false;
+if(['sea','eastasia','europe','domestic','northam','cold'].indexOf(data.d)<0)return false;
+if(['d2','d4','d7','dlong'].indexOf(data.s)<0)return false;
+if(!Number.isInteger(data.l)||data.l<5000||data.l>15000)return false;
+if(!(data.st===null||data.st===undefined||(typeof data.st==='string'&&data.st.length<=MAX_SHARE_LEN)))return false;
+if(!(data.cd===undefined||(typeof data.cd==='string'&&data.cd.length<=MAX_NAME_LEN)))return false;
+if(!(data.pin===undefined||(Array.isArray(data.pin)&&data.pin.length<=50&&data.pin.every(function(x){return typeof x==='string'&&x.length>=1&&x.length<=MAX_NAME_LEN}))))return false;
+if(!Array.isArray(data.items)||data.items.length>100)return false;
+return data.items.every(function(arr){return Array.isArray(arr)&&arr.length===4&&typeof arr[0]==='string'&&arr[0].trim().length>=1&&arr[0].length<=MAX_NAME_LEN&&Number.isInteger(arr[1])&&arr[1]>=0&&arr[1]<=20000&&['bag','clothes','gadget','daily','other','custom'].indexOf(arr[2])>=0&&Number.isInteger(arr[3])&&arr[3]>=0&&arr[3]<=99});
+}
+function decodeCode(code){
+if(typeof code!=='string')throw new Error('invalid code');
+var c=code.trim();if(!c||c.length>MAX_CODE_LEN||!/^[A-Za-z0-9+/=]+$/.test(c))throw new Error('invalid code');
+var data=JSON.parse(decodeURIComponent(escape(atob(c))));
+if(!validateData(data))throw new Error('invalid data');
+return data;
+}
 function applyData(data){
+if(!validateData(data))throw new Error('invalid data');
 state.airline=data.a||'airasia';state.airlineTouched=true;state.limit=data.l||7000;state.tend=data.t||'standard';state.dest=data.d||'sea';state.days=data.s||'d4';
 customShareText=(typeof data.st==='string')?data.st:null;pinnedItems=Array.isArray(data.pin)?data.pin.slice():[];customDest=data.cd||'';
 if(state.airline==='custom'){document.getElementById('customRange').value=(state.limit/1000)}
@@ -731,16 +757,16 @@ document.getElementById('condDays').onclick=function(){showStep(3)};
 document.getElementById('customRange').addEventListener('input',function(){document.getElementById('customVal').textContent=this.value;if(state.airline==='custom'){syncLimit();render()}});
 document.getElementById('resetBtn').onclick=function(){selExpanded=false;state.items=generateDraft();render()};
 document.getElementById('clearBtn').onclick=function(){state.items.forEach(function(i){i.qty=0});render()};
-document.getElementById('addCustom').onclick=function(){var n=document.getElementById('customName').value.trim();var w=parseInt(document.getElementById('customWeight').value)||0;if(!n||!w){showMsg('名前と重さ（g）を入れてください');return}state.items.push(mk(n,w,'custom',1));openCats.custom=true;document.getElementById('customName').value='';document.getElementById('customWeight').value='';render()};
+document.getElementById('addCustom').onclick=function(){var n=document.getElementById('customName').value.trim().slice(0,MAX_NAME_LEN);var w=parseInt(document.getElementById('customWeight').value)||0;if(!n||!w||w>20000){showMsg('名前（40文字まで）と重さ（1〜20000g）を入れてください');return}state.items.push(mk(n,w,'custom',1));openCats.custom=true;document.getElementById('customName').value='';document.getElementById('customWeight').value='';render()};
 document.getElementById('copyText').onclick=function(){copyStr(currentShareText(),'結果テキストをコピーしました')};
 function prepareSharePanel(){syncDestInputs();syncShareTextareas();renderPinChips();refreshShareImg()}
 function toggleSharePanel(id){var p=document.getElementById(id);var opening=p.className.indexOf('hidden')>=0;p.className='sharePanel'+(opening?'':' hidden');if(opening)prepareSharePanel();return opening}
 document.getElementById('gaugeShare').onclick=function(){toggleSharePanel('gaugeSharePanel')};
 document.getElementById('copyUrl').onclick=function(){copyStr(encodeState(),'再現コードをコピーしました')};
-document.getElementById('importBtn').onclick=function(){var code=document.getElementById('importCode').value.trim();var q=code.indexOf('?p=');if(q>=0)code=code.slice(q+3);try{applyData(JSON.parse(decodeURIComponent(escape(atob(code)))));render();showMsg('再現コードを読み込みました')}catch(e){showMsg('コードを読み込めませんでした')}};
+document.getElementById('importBtn').onclick=function(){var code=document.getElementById('importCode').value.trim();var q=code.indexOf('?p=');if(q>=0)code=code.slice(q+3);code=code.split('&')[0].split('#')[0].trim();try{applyData(decodeCode(code));render();showStep(4);showMsg('再現コードを読み込みました')}catch(e){showMsg('コードを読み込めませんでした。コードが正しいか確認してください')}};
 document.getElementById('openShare').onclick=function(){toggleSharePanel('sharePanel')};
-['shareTextEdit','shareTextEdit2'].forEach(function(id){var ta=document.getElementById(id);if(!ta)return;ta.addEventListener('input',function(){customShareText=ta.value;var other=document.getElementById(id==='shareTextEdit'?'shareTextEdit2':'shareTextEdit');if(other&&other.value!==ta.value)other.value=ta.value;saveState()})});
-['shareDestInput','shareDestInput2'].forEach(function(id){var inp=document.getElementById(id);if(!inp)return;inp.addEventListener('input',function(){customDest=inp.value;var other=document.getElementById(id==='shareDestInput'?'shareDestInput2':'shareDestInput');if(other&&other.value!==inp.value)other.value=inp.value;if(!customShareText)syncShareTextareas();refreshShareImg();saveState()})});
+['shareTextEdit','shareTextEdit2'].forEach(function(id){var ta=document.getElementById(id);if(!ta)return;ta.addEventListener('input',function(){if(ta.value.length>MAX_SHARE_LEN)ta.value=ta.value.slice(0,MAX_SHARE_LEN);customShareText=ta.value;var other=document.getElementById(id==='shareTextEdit'?'shareTextEdit2':'shareTextEdit');if(other&&other.value!==ta.value)other.value=ta.value;saveState()})});
+['shareDestInput','shareDestInput2'].forEach(function(id){var inp=document.getElementById(id);if(!inp)return;inp.addEventListener('input',function(){if(inp.value.length>MAX_NAME_LEN)inp.value=inp.value.slice(0,MAX_NAME_LEN);customDest=inp.value;var other=document.getElementById(id==='shareDestInput'?'shareDestInput2':'shareDestInput');if(other&&other.value!==inp.value)other.value=inp.value;if(!customShareText)syncShareTextareas();refreshShareImg();saveState()})});
 function resetShareText(){customShareText=null;syncShareTextareas();refreshShareImg();saveState();showShareMsg('シェア文を自動生成に戻しました')}
 document.getElementById('resetShareText').onclick=resetShareText;
 document.getElementById('resetShareText2').onclick=resetShareText;
@@ -761,8 +787,8 @@ document.getElementById('doShare2').onclick=function(){document.getElementById('
 /* init */
 (function(){
 var params=new URLSearchParams(location.search);var p=params.get('p');var loaded=false;
-if(p){try{applyData(JSON.parse(decodeURIComponent(escape(atob(p)))));loaded=true}catch(e){}}
-if(!loaded){try{var stored=localStorage.getItem('lcc7kg-state-v1');if(stored){applyData(JSON.parse(decodeURIComponent(escape(atob(stored)))));loaded=true}}catch(e){}}
+if(p){try{applyData(decodeCode(p));loaded=true}catch(e){loaded=false}}
+else{try{var stored=localStorage.getItem('lcc7kg-state-v1');if(stored){applyData(decodeCode(stored));loaded=true}}catch(e){loaded=false}}
 if(!loaded)state.items=generateDraft();
 render();
 if(loaded)showStep(4);
